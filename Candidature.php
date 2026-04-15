@@ -17,7 +17,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $filiere    = $_POST['filiere']    ?? '';
     $motivation = $_POST['motivation'] ?? '';
     $reglement  = $reglement = isset($_POST['reglement']);
-}
+    if (empty($prenom)) {
+            $erreurs[] = "Le prénom est obligatoire.";
+        }
+        if (empty($nom)) {
+            $erreurs[] = "Le nom est obligatoire.";
+        }
+        if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $erreurs[] = "L'adresse email est invalide.";
+        }
+        if (empty($age)|| $age < 16 || $age > 30) {
+            $erreurs[] = "L'âge doit être un nombre entre 16 et 30.";
+        }
+        if (empty($filiere)) {
+            $erreurs[] = "Veuillez choisir une filière.";
+        }
+        if (strlen($motivation) < 30) {
+            $erreurs[] = "La motivation doit contenir au moins 30 caractères.";
+        }
+        if (!$reglement) {
+            $erreurs[] = "Vous devez accepter le règlement.";
+        }
+
+    }
 ?>
 
 <!DOCTYPE html>

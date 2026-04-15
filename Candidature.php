@@ -6,6 +6,19 @@ $age       = '';
 $filiere   = '';
 $motivation = '';
 $erreurs   = [];
+$reglement  = false;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $prenom     = $_POST['prenom']     ?? '';
+    $nom        = $_POST['nom']        ?? '';
+    $email      = $_POST['email']      ?? '';
+    $age        = $_POST['age']        ?? '';
+    $filiere    = $_POST['filiere']    ?? '';
+    $motivation = $_POST['motivation'] ?? '';
+    $reglement  = $reglement = isset($_POST['reglement']);
+}
+?>
 
 <!DOCTYPE html>
 <html lang="fr">

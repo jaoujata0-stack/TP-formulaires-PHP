@@ -57,31 +57,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
-        <form action="candidature.php" method = "Post">
-            <div class = "container">
-            <label for="prenom">Prénom:</label>
-            <input type="text" name="prenom" required>
-            <label for="nom">Nom:</label>
-            <input type="text" id="nom" name="nom" required>
-            <label for="Email">Email:</label>
-            <input type="email"  name="Email" required>
-            <label for="Age">Age:</label>
-            <input type="number"  name="Age" required>
-            <label for="Filière">Filière:</label>
-            <select name ="Filière">
-                <option value="">--Choisir--</option>
-                <option value="">Informatique</option>
-                <option value="">Électronique</option>
-                <option value="">Mécanique</option>
-                <option value="">Chimie</option>
-            </select>
-            <label for="Lettre Motivation">Lettre De Motivation:</label>
-            <textarea  name="Motivation"></textarea>
-            <label for="reglement">J'ai lu et j'accepte le règlement du club</label>
-                <input type="checkbox" id="accord" name="reglement" value = "1">
-            <button type="submit">"Envoyer ma candidature"</button>
-            </div>
+        <form action="candidature.php" method = "POST">
+                <div class = "container">
+                <label for="prenom">Prénom:</label>
+                <input type="text" id="prenom" name="prenom" 
+                    value="<?php echo $prenom; ?>">
+                <label for="nom">Nom:</label>
+                <input type="text" id="nom" name="nom" 
+                    value="<?php echo $nom; ?>" >
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" 
+                    value="<?php echo $email; ?>">
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="age" 
+                    value="<?php echo $age; ?>">
+                <label for="filière">Filière:</label>
+                <select name ="filiere" id="filiere">
+                    <option value="">--Choisir--</option>
+                    <option value="Informatique">
+                        <?php echo ($filiere === 'Informatique') ? 'selected' : ''; ?>
+                        Informatique
+                    </option>
+                    <option value="Électronique">
+                        <?php echo ($filiere === 'Électronique') ? 'selected' : ''; ?>
+                        Électronique
+                    </option>
+                    <option value="Mécanique">
+                        <?php echo ($filiere === 'Mécanique') ? 'selected' : ''; ?>
+                        Mécanique
+                    </option>
+                    <option value="Chimie">
+                        <?php echo ($filiere === 'Chimie') ? 'selected' : ''; ?>
+                        Chimie
+                    </option>
+                </select>
+                <label for="motivation">Lettre De Motivation:</label>
+                <textarea  id="motivation" name="motivation" rows="6"><?php echo $motivation; ?></textarea>
+                <label for="reglement">J'ai lu et j'accepte le règlement du club</label>
+                    <input type="checkbox" id="reglement" name="reglement" value = "1"
+                        <?php echo $reglement ? 'checked' : ''; ?>>
+                <button type="submit">Envoyer ma candidature</button>
+                </div>
         </form>
     </body>
- </html>
+</html>
     
